@@ -1,0 +1,42 @@
+# Example config for a web app with a Python backend and a staging site.
+# Copy to the root of your repo as agentloop.toml and edit.
+
+[loop]
+max_rounds = 5          # coding rounds before the loop gives up
+max_minutes = 60        # wall-clock budget for one run
+max_cost_usd = 10.0     # spend budget, counted from what the coder reports
+base_branch = "main"
+protected_branches = ["main", "master", "production"]
+branch_prefix = "agentloop/"
+
+[coder]
+kind = "claude"         # "claude" (claude -p), "codex" (codex exec) or "fake"
+extra_args = []         # passed through to the CLI, e.g. ["--model", "sonnet"]
+timeout_seconds = 1800
+
+[checks]
+test_command = "pytest -q"
+# Runs before the browser check each round so staging has the new code.
+staging_deploy_command = "make deploy-staging"
+log_files = ["logs/app.log"]
+error_patterns = ["ERROR", "Traceback", "panic:"]
+browser_url = "https://staging.example.com"
+browser_paths = ["/", "/login", "/dashboard"]
+timeout_seconds = 900
+
+[pr]
+dry_run = true          # set false to push the branch and run `gh pr create`
+remote = "origin"
+staging_url = "https://staging.example.com"
+
+[deploy]
+# Runs only after `agentloop approve <run-id>`. Your script owns the merge and
+# the release; agentloop never merges a PR itself.
+command = "make deploy-prod"
+smoke_command = "make smoke-prod"
+smoke_url = "https://example.com"
+smoke_paths = ["/", "/health"]
+
+[safety]
+# argv[0] of every command agentloop runs must match one of these (glob ok).
+allowed_commands = ["git", "gh", "claude", "pytest", "make"]
