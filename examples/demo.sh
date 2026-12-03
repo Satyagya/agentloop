@@ -25,7 +25,7 @@ kind = "fake"
 fake_script = "$work/fake.json"
 
 [checks]
-test_command = "$py check_calc.py"
+test_command = "$py -B check_calc.py"
 log_files = ["logs/app.log"]
 
 [pr]
@@ -33,7 +33,7 @@ staging_url = "https://staging.example.test"
 
 [deploy]
 command = "$py -c 'print(\"deploying\")'"
-smoke_command = "$py check_calc.py"
+smoke_command = "$py -B check_calc.py"
 
 [safety]
 allowed_commands = ["git", "gh", "python*"]
