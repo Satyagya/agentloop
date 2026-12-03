@@ -42,13 +42,13 @@ def cfg(tmp_path: Path) -> Config:
             "loop": {"max_rounds": 3, "max_minutes": 5, "max_cost_usd": 1.0},
             "coder": {"kind": "fake"},
             "checks": {
-                "test_command": f"{sys.executable} check_calc.py",
+                "test_command": f"{sys.executable} -B check_calc.py",
                 "log_files": ["logs/app.log"],
             },
             "pr": {"dry_run": True, "staging_url": "https://staging.example.test/"},
             "deploy": {
                 "command": f"{sys.executable} -c \"open(r'{marker}', 'w').write('ok')\"",
-                "smoke_command": f"{sys.executable} check_calc.py",
+                "smoke_command": f"{sys.executable} -B check_calc.py",
             },
             "safety": {"allowed_commands": ["git", "gh", PY]},
         }

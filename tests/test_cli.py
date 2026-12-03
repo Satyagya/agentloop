@@ -21,7 +21,7 @@ kind = "fake"
 fake_script = '{script}'
 
 [checks]
-test_command = '{sys.executable} check_calc.py'
+test_command = '{sys.executable} -B check_calc.py'
 
 [deploy]
 command = '''{sys.executable} -c "open(r'{marker}', 'w').write('ok')"'''
